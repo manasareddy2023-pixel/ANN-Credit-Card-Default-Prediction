@@ -1,8 +1,18 @@
-
 import streamlit as st
 import numpy as np
 import pandas as pd
-import joblib
+
+# --------------------------------
+# Joblib Diagnostic Check
+# --------------------------------
+
+try:
+    import joblib
+    print("JOBLIB IMPORT SUCCESS")
+    print("Joblib version:", joblib.__version__)
+except Exception as e:
+    print("JOBLIB IMPORT ERROR:", repr(e))
+
 from tensorflow.keras.models import load_model
 
 # --------------------------------
@@ -87,6 +97,10 @@ with col3:
     pay_6 = st.selectbox("PAY_6", list(range(-2, 9)))
 
 st.divider()
+
+# --------------------------------
+# Payment and Bill Details
+# --------------------------------
 
 st.subheader("Payment and Bill Details")
 
